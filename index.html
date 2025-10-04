@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard WebGIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <nav class="navbar">
+        <div class="logo">Dashboard Makam Yang Ada Pada Kalimantan Timur</div>
+        <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+        <ul class="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="https://hisyam-14.github.io/WEBGIS-Pesebaran-Makam-di-Kalimantan-Timur/#11/-0.5105/117.1644">See
+                    Fullscreen
+                    Map</a></li>
+        </ul>
+    </nav>
+
+    <div class="container mx-auto mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Peta -->
+        <div class="bg-white p-4 shadow rounded">
+            <h2 class="text-lg font-semibold mb-4">Peta Interaktif</h2>
+            <iframe src="https://hisyam-14.github.io/WEBGIS-Pesebaran-Makam-di-Kalimantan-Timur/#11/-0.5105/117.1644"
+                class="w-full h-80 border
+rounded" allowfullscreen></iframe>
+        </div>
+
+        <div class="bg-white p-4 shadow rounded">
+            <h2 class="text-lg font-semibold mb-4">Diagram Infografis</h2>
+            <canvas id="stackedBarChart" width="800" height="400"></canvas>
+        </div>
+
+        <script>
+            const labels = ["Sanga Sanga", "Loa Janan", "Loa Kulu", "Tenggarong", "Tenggarong Seberang", "Muara Badak", "Anggana", "Muara Jawa"
+            ];
+
+            const dataMakam = {
+                "Total Makam": [1, 2, 4, 2, 6, 0, 1, 0]
+            };
+
+            const makamColors = {
+                "Total Makam": "red",
+            };
+
+            const datasets = Object.keys(dataMakam).map(makam => ({
+                label: makam,
+                data: dataMakam[makam],
+                backgroundColor: makamColors[makam],
+                borderColor: makamColors[makam],
+                borderWidth: 1
+            }));
+
+            const ctx = document.getElementById('stackedBarChart').getContext('2d');
+            const stackedBarChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                    },
+                    scales: {
+                        x: {
+                            stacked: true
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
+
+    <!-- Tabel -->
+    <div class="container mx-auto mt-6 bg-white p-4 shadow rounded">
+        <h2 class="text-lg font-semibold mb-4">Data Tabel</h2>
+        <div class="overflow-y-auto h-15 border rounded">
+            <table class="table-auto w-full border">
+                <thead class="bg-white-200">
+                    <tr>
+                        <td class="px-4 py-2 border border-gray-300">Kecamatan</td>
+                        <td class="px-4 py-2 border border-gray-300">Sanga Sanga</td>
+                        <td class="px-4 py-2 border border-gray-300">Loa Janan</td>
+                        <td class="px-4 py-2 border border-gray-300">Loa Kulu</td>
+                        <td class="px-4 py-2 border border-gray-300">Tenggarong</td>
+                        <td class="px-4 py-2 border border-gray-300">Tenggarong Seberang</td>
+                        <td class="px-4 py-2 border border-gray-300">Muara Badak</td>
+                        <td class="px-4 py-2 border border-gray-300">Anggana</td>
+                        <td class="px-4 py-2 border border-gray-300">Muara Jawa</td>
+                        <td class="px-4 py-2 border border-gray-300">Total Makam</td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 py-2 border border-gray-300">Jumlah Makam</td>
+                        <td class="px-4 py-2 border border-gray-300">1</td>
+                        <td class="px-4 py-2 border border-gray-300">2</td>
+                        <td class="px-4 py-2 border border-gray-300">4</td>
+                        <td class="px-4 py-2 border border-gray-300">2</td>
+                        <td class="px-4 py-2 border border-gray-300">6</td>
+                        <td class="px-4 py-2 border border-gray-300">0</td>
+                        <td class="px-4 py-2 border border-gray-300">1</td>
+                        <td class="px-4 py-2 border border-gray-300">0</td>
+                        <td class="px-4 py-2 border border-gray-300">16</td>
+                    </tr>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>
